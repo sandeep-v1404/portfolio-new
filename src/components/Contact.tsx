@@ -1,11 +1,38 @@
-import React from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useSection } from "../hooks/useContent";
 import { Content } from "../data/types";
+import emailjs from "emailjs-com";
 
 const Contact = () => {
   const contactData = useSection("contact") as Content["contact"];
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const sendEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formRef.current) return;
+
+    console.log("first", formRef.current);
+
+    emailjs
+      .sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID as string, // Vite
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string, // Vite
+        formRef.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string // Vite
+      )
+      .then(
+        () => {
+          alert("Message sent successfully ✅");
+          formRef.current?.reset();
+        },
+        (error) => {
+          alert("❌ Something went wrong. Try again later.");
+          console.error(error.text);
+        }
+      );
+  };
 
   return (
     <section id="contact" className="py-20 bg-white">
@@ -60,6 +87,8 @@ const Contact = () => {
           </motion.div>
 
           <motion.form
+            ref={formRef}
+            onSubmit={sendEmail}
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -75,6 +104,8 @@ const Contact = () => {
               <input
                 type="text"
                 id="name"
+                name="name" // 👈 required for EmailJS
+                required
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -88,6 +119,8 @@ const Contact = () => {
               <input
                 type="email"
                 id="email"
+                name="email" // 👈 required for EmailJS
+                required
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -100,11 +133,14 @@ const Contact = () => {
               </label>
               <textarea
                 id="message"
+                name="message" // 👈 required for EmailJS
                 rows={4}
+                required
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               ></textarea>
             </div>
             <motion.button
+              type="submit"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"

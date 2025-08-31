@@ -1,14 +1,18 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { useSection } from '../hooks/useContent';
-import Section from './ui/Section';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useSection } from "../hooks/useContent";
+import Section from "./ui/Section";
+import { Content } from "../data/types";
 
 const Hero = () => {
-  const hero = useSection('hero');
+  const hero = useSection("hero") as Content["hero"];
 
   return (
-    <Section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+    <Section
+      id="home"
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100"
+    >
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -21,9 +25,7 @@ const Hero = () => {
           <h2 className="text-2xl md:text-3xl text-gray-600 mb-8">
             {hero.title}
           </h2>
-          <p className="text-gray-600 mb-8 text-lg">
-            {hero.description}
-          </p>
+          <p className="text-gray-600 mb-8 text-lg">{hero.description}</p>
           <motion.a
             href="#contact"
             whileHover={{ scale: 1.05 }}

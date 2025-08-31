@@ -1,31 +1,11 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { ExternalLink, Github } from "lucide-react";
+import { useSection } from "../hooks/useContent";
+import { Content } from "../data/types";
 
 const Projects = () => {
-  const projects = [
-    {
-      title: 'E-commerce Platform',
-      description: 'A full-stack e-commerce solution with React and Node.js',
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-    },
-    {
-      title: 'Task Management App',
-      description: 'A beautiful and intuitive task management application',
-      image: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-    },
-    {
-      title: 'Social Media Dashboard',
-      description: 'Analytics dashboard for social media management',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-    },
-  ];
+  const projects = useSection("projects") as Content["projects"];
 
   return (
     <section id="projects" className="py-20 bg-gray-50">
@@ -38,12 +18,13 @@ const Projects = () => {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">My Projects</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Here are some of my recent projects. Each one is crafted with attention to detail and modern best practices.
+            Here are some of my recent projects. Each one is crafted with
+            attention to detail and modern best practices.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+          {projects.items.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 20 }}

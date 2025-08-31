@@ -10,14 +10,14 @@
     "socialLinks": {
       "github": "https://github.com/sandeep-v1404",
       "linkedin": "https://www.linkedin.com/in/sandeep1404/",
-      "email": "hello@example.com"
+      "email": "valpasanisandeep@gmail.com"
     }
   },
   "hero": {
     "name": "Sandeep",
     "title": "Full Stack | React Native & React Developer",
     "description": "I build scalable, high-performance web and mobile applications using modern technologies like React, React Native, Node.js, TypeScript, and Tailwind. I focus on creating clean, reusable, and well-tested solutions.",
-    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+    "image": "https://avatars.githubusercontent.com/u/57038543?v=4"
   },
   "about": {
     "title": "About Me",
@@ -71,8 +71,8 @@
     "title": "Get in Touch",
     "description": "Interested in collaborating or hiring? Let's discuss how I can help bring your ideas to life.",
     "info": {
-      "email": "hello@example.com",
-      "phone": "+91 98765 43210",
+      "email": "valpasanisandeep@gmail.com",
+      "phone": "+91 70133 44159",
       "location": "India (Remote Worldwide)"
     }
   },
